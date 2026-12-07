@@ -19,10 +19,10 @@ export default function TravelMap({ destinations, selectedId, onSelect, showRout
 
     L.control.zoom({ position: 'bottomright' }).addTo(map);
 
-    L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
-      attribution: '&copy; OpenStreetMap &copy; CARTO',
-      subdomains: 'abcd',
-      maxZoom: 18,
+    // OpenStreetMap miễn phí, không cần API Key
+    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+      maxZoom: 19,
     }).addTo(map);
 
     markersLayerRef.current = L.layerGroup().addTo(map);
@@ -97,9 +97,9 @@ export default function TravelMap({ destinations, selectedId, onSelect, showRout
 
     if (showRoutes && coords.length > 1) {
       L.polyline(coords, {
-        color: '#38bdf8',
-        weight: 2.5,
-        opacity: 0.65,
+        color: '#0284c7',
+        weight: 3,
+        opacity: 0.8,
         dashArray: '6, 8',
       }).addTo(routeLayer);
     }
